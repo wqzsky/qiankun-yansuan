@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乾坤演算 - 易经八卦占卜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☯ 乾坤演算 ☯</h1>
+            <p class="subtitle">易经八卦占卜系统</p>
+        </header>
+
+        <main>
+            <div class="method-section">
+                <label>选择占卜方式：</label>
+                <div class="method-tabs">
+                    <button class="method-tab active" data-method="random">随机占卜</button>
+                    <button class="method-tab" data-method="coin">铜钱摇卦</button>
+                    <button class="method-tab" data-method="time">时间起卦</button>
+                    <button class="method-tab" data-method="number">数字起卦</button>
+                    <button class="method-tab" data-method="plum">梅花易数</button>
+                    <button class="method-tab" data-method="liuyao">六爻占卜</button>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label for="question">心中默念你的问题：</label>
+                <textarea id="question" placeholder="输入你想问的问题..."></textarea>
+            </div>
+
+            <!-- 铜钱摇卦 -->
+            <div id="coinMethod" class="method-content hidden">
+                <div class="coin-container">
+                    <h3>摇动三枚铜钱</h3>
+                    <div class="coins">
+                        <div class="coin" id="coin1">
+                            <div class="coin-face">🪙</div>
+                            <div class="coin-result"></div>
+                        </div>
+                        <div class="coin" id="coin2">
+                            <div class="coin-face">🪙</div>
+                            <div class="coin-result"></div>
+                        </div>
+                        <div class="coin" id="coin3">
+                            <div class="coin-face">🪙</div>
+                            <div class="coin-result"></div>
+                        </div>
+                    </div>
+                    <p class="coin-tip">点击下方按钮摇卦，共需摇6次</p>
+                    <div class="yao-progress">
+                        <div class="yao-item" data-yao="1">初爻</div>
+                        <div class="yao-item" data-yao="2">二爻</div>
+                        <div class="yao-item" data-yao="3">三爻</div>
+                        <div class="yao-item" data-yao="4">四爻</div>
+                        <div class="yao-item" data-yao="5">五爻</div>
+                        <div class="yao-item" data-yao="6">上爻</div>
+                    </div>
+                    <button id="shakeCoinBtn" class="shake-button">摇卦</button>
+                </div>
+            </div>
+
+            <!-- 时间起卦 -->
+            <div id="timeMethod" class="method-content hidden">
+                <div class="time-input">
+                    <label>选择日期时间：</label>
+                    <input type="datetime-local" id="timeInput">
+                    <button id="useCurrentTimeBtn" class="small-button">使用当前时间</button>
+                </div>
+            </div>
+
+            <!-- 数字起卦 -->
+            <div id="numberMethod" class="method-content hidden">
+                <div class="number-input">
+                    <label>输入三个数字（1-8）：</label>
+                    <div class="number-inputs">
+                        <input type="number" id="num1" min="1" max="8" placeholder="上卦">
+                        <input type="number" id="num2" min="1" max="8" placeholder="下卦">
+                        <input type="number" id="num3" min="1" max="6" placeholder="动爻(1-6)">
+                    </div>
+                    <p class="input-tip">上卦和下卦：1-8对应八卦；动爻：1-6对应六个爻位</p>
+                </div>
+            </div>
+
+            <!-- 梅花易数 -->
+            <div id="plumMethod" class="method-content hidden">
+                <div class="plum-input">
+                    <label>输入三个数字（或留空随机生成）：</label>
+                    <div class="number-inputs">
+                        <input type="number" id="plum1" min="1" placeholder="数字1">
+                        <input type="number" id="plum2" min="1" placeholder="数字2">
+                        <input type="number" id="plum3" min="1" placeholder="数字3">
+                    </div>
+                    <button id="randomPlumBtn" class="small-button">随机生成</button>
+                </div>
+            </div>
+
+            <!-- 六爻占卜 -->
+            <div id="liuyaoMethod" class="method-content hidden">
+                <div class="liuyao-container">
+                    <h3>六爻占卜 - 需要摇6次卦</h3>
+                    <div class="liuyao-progress">
+                        <div class="liuyao-step" data-step="1">
+                            <span>第1次</span>
+                            <div class="step-result"></div>
+                        </div>
+                        <div class="liuyao-step" data-step="2">
+                            <span>第2次</span>
+                            <div class="step-result"></div>
+                        </div>
+                        <div class="liuyao-step" data-step="3">
+                            <span>第3次</span>
+                            <div class="step-result"></div>
+                        </div>
+                        <div class="liuyao-step" data-step="4">
+                            <span>第4次</span>
+                            <div class="step-result"></div>
+                        </div>
+                        <div class="liuyao-step" data-step="5">
+                            <span>第5次</span>
+                            <div class="step-result"></div>
+                        </div>
+                        <div class="liuyao-step" data-step="6">
+                            <span>第6次</span>
+                            <div class="step-result"></div>
+                        </div>
+                    </div>
+                    <button id="liuyaoShakeBtn" class="shake-button">摇卦（第<span id="currentStep">1</span>次）</button>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="castBtn" class="cast-button">
+                    <span class="btn-text">开始演算</span>
+                    <span class="btn-icon">🎲</span>
+                </button>
+            </div>
+
+            <div id="result" class="result-section hidden">
+                <div class="gua-container">
+                    <div class="gua-header">
+                        <h2 id="guaName"></h2>
+                        <p id="guaNumber"></p>
+                    </div>
+                    
+                    <div class="gua-image" id="guaImage">
+                        <!-- 卦象将在这里动态生成 -->
+                    </div>
+
+                    <div class="gua-info">
+                        <div class="info-item">
+                            <span class="label">上卦：</span>
+                            <span id="upperGua"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">下卦：</span>
+                            <span id="lowerGua"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">卦序：</span>
+                            <span id="guaOrder"></span>
+                        </div>
+                    </div>
+
+                    <div class="gua-explanation">
+                        <h3>卦象解释</h3>
+                        <div id="guaExplanation"></div>
+                    </div>
+
+                    <div class="gua-advice">
+                        <h3>占卜建议</h3>
+                        <div id="guaAdvice"></div>
+                    </div>
+                </div>
+
+                <button id="resetBtn" class="reset-button">重新演算</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在演算中...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>乾坤演算 - 传承千年智慧，指引人生方向</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
